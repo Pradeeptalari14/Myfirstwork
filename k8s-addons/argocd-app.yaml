@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: unicharm-devops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/Pradeeptalari14/unicharm-devops.git' # Replace with your repo
+    targetRevision: HEAD
+    path: kubernetes
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

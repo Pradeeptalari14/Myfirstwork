@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unicharm-web
+  labels:
+    app: unicharm-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: unicharm-web
+  template:
+    metadata:
+      labels:
+        app: unicharm-web
+    spec:
+      containers:
+      - name: unicharm-web
+        image: unicharm-web:latest # Replace with your registry image URL
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"

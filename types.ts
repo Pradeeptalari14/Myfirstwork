@@ -1,15 +1,14 @@
-
 export enum Role {
   ADMIN = 'ADMIN',
   STAGING_SUPERVISOR = 'STAGING_SUPERVISOR',
   LOADING_SUPERVISOR = 'LOADING_SUPERVISOR',
-  VIEWER = 'VIEWER'
+  VIEWER = 'VIEWER',
 }
 
 export enum SheetStatus {
   DRAFT = 'DRAFT',
   LOCKED = 'LOCKED', // Ready for loading
-  COMPLETED = 'COMPLETED'
+  COMPLETED = 'COMPLETED',
 }
 
 export interface User {
@@ -134,7 +133,7 @@ export const EMPTY_STAGING_ITEMS: StagingItem[] = Array.from({ length: 15 }, (_,
   casesPerPlt: 0,
   fullPlt: 0,
   loose: 0,
-  ttlCases: 0
+  ttlCases: 0,
 }));
 
 export type IncidentType = 'DAMAGE' | 'SHORTAGE' | 'QUALITY' | 'SAFETY' | 'OTHER';

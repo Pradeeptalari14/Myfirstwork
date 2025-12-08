@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: unicharm-web-service
+spec:
+  type: LoadBalancer # Use NodePort for Minikube if LoadBalancer hangs
+  selector:
+    app: unicharm-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
