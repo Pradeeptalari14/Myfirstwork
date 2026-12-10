@@ -59,7 +59,6 @@ import {
   CheckSquare,
   AlignJustify,
 } from 'lucide-react';
-import * as XLSX from 'xlsx';
 import { widgetRegistry, getWidgetDefinition } from './widgets/WidgetRegistry';
 import { AddWidgetModal } from './widgets/AddWidgetModal';
 import { PlusCircle, MoreHorizontal, Settings2 } from 'lucide-react';
@@ -282,10 +281,28 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       'Created At': s.createdAt ? new Date(s.createdAt).toLocaleString() : '',
     }));
 
-    const ws = XLSX.utils.json_to_sheet(dataToExport);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Operations_Data');
-    XLSX.writeFile(wb, 'Unicharm_Operations_Report.xlsx');
+    const headers = Object.keys(dataToExport[0] || {});
+    const escapeCell = (val: unknown) => {
+      const str = String(val ?? '');
+      return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    };
+    const csvRows = [
+      headers.map(escapeCell).join(','),
+      ...dataToExport.map((row) =>
+        headers.map((h) => escapeCell(row[h as keyof typeof row])).join(','),
+      ),
+    ];
+    const blob = new Blob(['\uFEFF' + csvRows.join('\r\n')], {
+      type: 'text/csv;charset=utf-8;',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'Unicharm_Operations_Report.csv';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
     alert('Excel Report Downloaded Successfully!');
   };
 

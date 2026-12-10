@@ -14,7 +14,10 @@ COPY . .
 RUN npm run build
 
 # Step 2: Serve the application using Nginx
-FROM nginx:stable-alpine as production-stage
+FROM nginx:stable-alpine AS production-stage
+
+# Patch Alpine OS packages for Trivy container security scan
+RUN apk upgrade --no-cache
 
 # Copy the build output from the previous stage
 COPY --from=build-stage /app/dist /usr/share/nginx/html

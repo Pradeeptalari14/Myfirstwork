@@ -6,17 +6,20 @@ This guide covers the installation of the "Advanced Stack": **Prometheus** (Obse
 > **Is this Free?**
 > Yes, all the software below is **Open Source (Free)**.
 > However, running them requires computing power (RAM/CPU).
+>
 > - **Free Option**: Run locally on **Minikube** (Requires ~8GB RAM).
 > - **Cloud Free Tier (AWS t2.micro)**: **NOT SUFFICIENT**. This stack is too heavy for standard cloud free tiers. You will crash the node.
 > - **Alternative**: Use free interactive labs like [Killercoda](https://killercoda.com) or [Play with Kubernetes](https://labs.play-with-k8s.com/) to test these tools temporarily for $0.
 
 ## Prerequisites
+
 - [Helm](https://helm.sh/docs/intro/install/) installed.
 - A running Kubernetes cluster (Minikube or Cloud).
 
 ### 🐧 WSL / Ubuntu Installation (Copy & Paste)
 
 **1. Install Minikube**
+
 ```bash
 # Download and install binary
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
@@ -25,12 +28,14 @@ rm minikube-linux-amd64
 ```
 
 **2. Install Helm**
+
 ```bash
 # Use official script
 curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 ```
 
 **3. Install Kubectl**
+
 ```bash
 # Download and install binary
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
@@ -39,12 +44,14 @@ rm kubectl
 ```
 
 **4. Start Cluster**
+
 ```bash
 # 8GB RAM recommended for this stack
 minikube start --driver=docker --memory=8192 --cpus=4
 ```
 
 ## 1. Observability (Prometheus + Grafana)
+
 We will use the `kube-prometheus-stack` community chart.
 
 ```bash
@@ -54,12 +61,14 @@ helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring
 ```
 
 **Access Grafana**:
+
 ```bash
 kubectl port-forward svc/monitoring-grafana 3000:80 -n monitoring
 # Open http://localhost:3000 (User: admin, Pass: prom-operator)
 ```
 
 ## 2. Runtime Security (Falco)
+
 Falco detects unexpected behavior in your pods.
 
 ```bash
@@ -71,6 +80,7 @@ helm install falco falcosecurity/falco -n falco --create-namespace \
 ```
 
 ## 3. Service Mesh (Istio)
+
 Istio adds mTLS and traffic management.
 
 ```bash
@@ -88,6 +98,7 @@ kubectl label namespace default istio-injection=enabled
 ```
 
 ## 4. GitOps (ArgoCD)
+
 ArgoCD syncs your Git repository to the cluster.
 
 ```bash
@@ -99,6 +110,7 @@ kubectl apply -f k8s-addons/argocd-app.yaml
 ```
 
 **Access UI**:
+
 ```bash
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 # Open https://localhost:8080
